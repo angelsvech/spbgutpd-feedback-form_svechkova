@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СПбГУПТД — форма обратной связи</title>
+  <meta name="description" content="Форма обратной связи студента СПбГУПТД">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <div>
+        <p class="eyebrow">Информационная система университета</p>
+        <h1>СПбГУПТД</h1>
+        <p class="subtitle">Санкт-Петербургский государственный университет промышленных технологий и дизайна</p>
+      </div>
+  </header>
+
+  <nav class="menu" aria-label="Основная навигация">
+    <a href="#info">Главная</a>
+    <a href="#form">Обратная связь</a>
+  </nav>
+
+  <main class="container">
+    <section id="info" class="info">
+      <p class="eyebrow section-eyebrow">Учебный профиль</p>
+      <h2>Информация о студенте</h2>
+      <div class="student-grid">
+        <p><span>ФИО</span><strong>Свечкова Ангелина Михайловна</strong></p>
+        <p><span>Группа</span><strong>4-МД-4</strong></p>
+        <p><span>Учебное заведение</span><strong>СПбГУПТД</strong></p>
+      </div>
+      <p class="info-note">Через форму ниже можно отправить обращение администратору информационной системы.</p>
+    </section>
+
+    <section id="form" class="form-section">
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow section-eyebrow">Связаться с нами</p>
+          <h2>Форма обратной связи</h2>
+          <p>Заполните обязательные поля. После проверки обращение будет отправлено администратору в Telegram.</p>
+        </div>
+        <div class="form-icon" aria-hidden="true">✉</div>
+      </div>
+
+      <form id="feedbackForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Имя <span>*</span></label>
+            <input id="name" name="name" type="text" minlength="2" maxlength="60"
+                   autocomplete="name" placeholder="Например, Ольга Латышева" required>
+            <small>От 2 до 60 символов.</small>
+          </div>
+
+          <div class="field">
+            <label for="email">Электронная почта <span>*</span></label>
+            <input id="email" name="email" type="email" maxlength="120"
+                   autocomplete="email" placeholder="student@example.com" required>
+          </div>
+
+          <div class="field full">
+            <div class="label-row">
+              <label for="comment">Сообщение <span>*</span></label>
+              <span id="message-counter">0 / 1500</span>
+            </div>
+            <textarea id="comment" name="message" rows="6" minlength="10" maxlength="1500"
+                      placeholder="Опишите ваш вопрос..." required></textarea>
+            <small>Не менее 10 и не более 1500 символов.</small>
+          </div>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Не заполняйте это поле</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button id="submitButton" type="submit">
+          <span class="button-text">Отправить сообщение</span>
+          <span class="button-loader" hidden>Отправка...</span>
+        </button>
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        <p class="privacy-note">Поля, отмеченные звёздочкой, обязательны для заполнения.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© СПбГУПТД  Свечкова Ангелина Михайловна, группа 4-МД-4</p>
+    <p>Лабораторная работа: публикация формы обратной связи на Vercel</p>
+  </footer>
+</body>
+</html>
